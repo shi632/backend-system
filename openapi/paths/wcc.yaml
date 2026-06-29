@@ -1,0 +1,58 @@
+all:
+  get:
+    summary: Get all WCC records
+    description: Fetches all WCC (Work Completion Certificate) records
+    operationId: getAllWCC
+    tags:
+      - WCC
+    parameters:
+      - name: page
+        in: query
+        schema:
+          type: integer
+          default: 1
+        description: Page number
+      - name: page_size
+        in: query
+        schema:
+          type: integer
+          default: 20
+        description: Number of records per page
+    responses:
+      "200":
+        description: WCC records fetched successfully
+        content:
+          application/json:
+            schema:
+              $ref: "../components/wcc.yaml#/schemas/WCCAllResponseWrapper"
+      "401":
+        description: Unauthorized
+      "500":
+        description: Internal server error
+
+submit:
+  post:
+    summary: Submit WCC status
+    description: Submit WCC status for multiple WCC IDs
+    operationId: submitWCC
+    tags:
+      - WCC
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../components/wcc.yaml#/schemas/WCCSubmitRequest"
+    responses:
+      "200":
+        description: WCC status submitted successfully
+        content:
+          application/json:
+            schema:
+              $ref: "../components/wcc.yaml#/schemas/WCCSubmitResponse"
+      "400":
+        description: Bad request
+      "401":
+        description: Unauthorized
+      "500":
+        description: Internal server error

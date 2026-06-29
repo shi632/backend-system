@@ -1,0 +1,26 @@
+This is the Alembic environment for the Salary database.
+
+- Place migration scripts in the `versions/` directory.
+- Use `alembic revision --autogenerate -m "message"` to create migrations.
+- Use `alembic upgrade head` to apply migrations.
+
+**With custom config file:**
+
+- Create migration:
+    ```
+    alembic -c alembic_salary/alembic.ini revision --autogenerate -m "Your message"
+    ```
+- Apply migration:
+    ```
+    alembic -c alembic_salary/alembic.ini upgrade head
+    ```
+
+Notes:
+
+- The Salary DB stores envelope-encrypted compensation data. Models live under
+  `SalaryBase` in `app/models/model.py` (`EmployeeSalary`, `SalaryAllowance`,
+  `SalaryDeduction`).
+- Sensitive columns are `LargeBinary` (`*_enc`) ciphertext; alembic autogenerate
+  will treat them as plain `BYTEA` columns - that is expected.
+- There is no cross-DB foreign key to `employees.employee_id`; that link is
+  application-level only.

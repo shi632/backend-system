@@ -1,0 +1,210 @@
+schemas:
+  AcceptWorkResponse:
+    type: object
+    properties:
+      code:
+        type: integer
+        example: 200
+      message:
+        type: string
+        example: Task accepted successfully.
+      data:
+        type: object
+        properties:
+          id:
+            type: integer
+            example: 315603982656
+          site_id:
+            type: string
+            example: "ABC-11244"
+          name:
+            type: string
+            example: "Testing by simar QA"
+          project:
+            type: object
+            properties:
+              id:
+                type: integer
+                example: 898605849880
+              name:
+                type: string
+                example: "HMT-POWER-220"
+          circle:
+            type: object
+            properties:
+              id:
+                type: integer
+                example: 688818501359
+              code:
+                type: string
+                example: "TN"
+              name:
+                type: string
+                example: "tamil nadu"
+          status:
+            type: object
+            properties:
+              code:
+                type: integer
+                example: 1
+              label:
+                type: string
+                example: "OPEN"
+          type:
+            type: array
+            items:
+              type: object
+              properties:
+                id:
+                  type: integer
+                  example: 389964340690
+                name:
+                  type: string
+                  example: "vivo"
+                status:
+                  type: object
+                  properties:
+                    code:
+                      type: integer
+                      example: 1
+                    label:
+                      type: string
+                      example: "OPEN"
+                assigned_at:
+                  type: string
+                  format: date-time
+                  example: "2025-12-19T11:02:06.153688"
+        required:
+          - id
+          - site_id
+          - name
+          - project
+          - circle
+          - status
+          - type
+      success:
+        type: boolean
+        example: true
+  EndWorkRequest:
+    type: array
+    items:
+      type: object
+      properties:
+        work_site_id:
+          type: integer
+        type_id:
+          type: integer
+        latitude:
+          type: number
+        longitude:
+          type: number
+        status:
+          type: integer
+        remarks:
+          type: string
+      required:
+        - work_site_id
+        - type_id
+        - latitude
+        - longitude
+        - status
+        - remarks
+
+  EndWorkResponse:
+    type: object
+    properties:
+      code:
+        type: integer
+        example: 200
+      message:
+        type: string
+        example: Work end recorded successfully.
+      data:
+        type: object
+        required:
+          - work_site_id
+          - type
+        properties:
+          work_site_id:
+            type: integer
+            example: 123
+          type:
+            type: array
+            items:
+              type: object
+              required:
+                - id
+                - name
+                - status
+                - ended_at
+                - ended_latitude
+                - ended_longitude
+                - remarks
+              properties:
+                id:
+                  type: integer
+                  example: 894895
+                name:
+                  type: string
+                  example: airtel
+                status:
+                  type: string
+                  example: COMPLETED
+                ended_at:
+                  type: string
+                  format: date-time
+                  example: "2024-06-01T12:34:56Z"
+                ended_latitude:
+                  type: number
+                  example: 28.6315
+                ended_longitude:
+                  type: number
+                  example: 77.2167
+                remarks:
+                  type: string
+                  example: Work completed
+      success:
+        type: boolean
+        example: true
+  WorkSiteTypesResponse:
+    type: object
+    properties:
+      code:
+        type: integer
+        example: 200
+      message:
+        type: string
+        example: Work end recorded successfully.
+      data:
+        type: object
+        properties:
+          work_site_id:
+            type: integer
+            example: 843844034434
+          type:
+            type: array
+            items:
+              type: object
+              properties:
+                id:
+                  type: integer
+                  example: 389964340690
+                name:
+                  type: string
+                  example: vivo
+                status:
+                  type: object
+                  properties:
+                    code:
+                      type: integer
+                      example: 1
+                    label:
+                      type: string
+                      example: OPEN
+                assigned_at:
+                  type: string
+                  format: date-time
+                  example: "2025-12-19T11:02:06.153688"
+      success:
+        type: boolean
+        example: true

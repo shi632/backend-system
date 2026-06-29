@@ -1,0 +1,19 @@
+[tool.black]
+line-length = 88
+target-version = ['py312']          # Set to your Python version
+
+[tool.isort]
+profile = "black"                  # Compatible with Black
+known_first_party = "app"          # Assuming "app" is your main FastAPI module
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "--maxfail=5 -ra -q"     # Fail quickly and show more detailed output
+
+[tool.coverage.run]
+branch = true                      # Enable branch coverage
+source = ["app"]                   # Track coverage only for "app" module
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true                # Skip files fully covered

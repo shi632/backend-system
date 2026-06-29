@@ -1,0 +1,60 @@
+schemas:
+    CirclesResponse:
+        type: object
+        properties:
+            code:
+                type: integer
+                example: 200
+            message:
+                type: string
+                example: Circles fetched successfully
+            data:
+                type: object
+                properties:
+                    page:
+                        type: integer
+                        example: 1
+                    page_size:
+                        type: integer
+                        example: 10
+                    total_count:
+                        type: integer
+                        example: 44
+                    total_records:
+                        type: integer
+                        example: 36
+                    total_pages:
+                        type: integer
+                        example: 4
+                    circles:
+                        type: array
+                        items:
+                            type: object
+                            properties:
+                                id:
+                                    type: integer
+                                    example: 49586385
+                                code:
+                                    type: string
+                                    example: HR
+                                name:
+                                    type: string
+                                    example: Haryana
+                                is_active:
+                                    type: integer
+                                    example: 1
+                                added_by:
+                                    type: object
+                                    properties:
+                                        id:
+                                            type: integer
+                                            example: 49459346
+                                        name:
+                                            type: string
+                                            example: ""
+                                created_at:
+                                    type: string
+                                    example: ""
+            success:
+                type: boolean
+                example: true

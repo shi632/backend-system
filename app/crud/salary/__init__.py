@@ -1,0 +1,3 @@
+"""
+Salary CRUD operations module
+"""

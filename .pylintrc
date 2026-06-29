@@ -1,0 +1,17 @@
+[MASTER]
+ignore=migrations,tests            # Ignore migrations and test folders
+
+[MESSAGES CONTROL]
+disable=C0114, C0115, C0116,       # Disable docstring checks for modules, classes, functions
+        R0903,                     # Too few public methods
+        W0511,                     # TODO comments
+        W0707,                     # Ignoring raise exception. It will be removed later.
+        W0718,                     # Disable catching too general exception Exception (broad-exception-caught)
+        W0613,                     # Ignore unused argument in function.
+        R0801,                     # Disable simmilar lines in code checks
+        R0913,                     # Too many arguments
+        R0917,                     # Too many positional arguments
+        W0622                      # Redefining built-in 'id'
+
+[FORMAT]
+max-line-length=88                 # To align with Black and Flake8

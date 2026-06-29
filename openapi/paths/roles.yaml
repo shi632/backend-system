@@ -1,0 +1,24 @@
+update_role:
+    put:
+        summary: Update a role
+        description: Update an existing role by ID
+        operationId: updateRole
+        parameters:
+            - name: id
+              in: path
+              required: true
+              schema:
+                  type: integer
+        requestBody:
+            required: true
+            content:
+                application/json:
+                    schema:
+                        $ref: "../components/roles.yaml#/schemas/UpdateRoleRequest"
+        responses:
+            "200":
+                description: Role updated successfully
+                content:
+                    application/json:
+                        schema:
+                            $ref: "../components/roles.yaml#/schemas/UpdateRoleResponse"

@@ -1,0 +1,456 @@
+claims:
+  get:
+    summary: Get claims list
+    description: Returns a list of claims
+    responses:
+      "200":
+        description: List of claims
+        content:
+          application/json:
+            schema:
+              $ref: "../components/claims.yaml#/schemas/ClaimListResponse"
+            examples:
+              success:
+                value:
+                  code: 200
+                  message: Claims fetched successfully.
+                  data:
+                    - id: 1
+                      date: "2024-06-01"
+                      employee_id: 101
+                      employee_name: "John Doe"
+                      site_id: "SITE-123"
+                      from_city_name: "Chennai"
+                      to_city_name: "Bangalore"
+                      amount: 1500.50
+                      claim_status: "Submitted"
+                    - id: 2
+                      date: "2024-06-02"
+                      employee_id: 102
+                      employee_name: "Jane Smith"
+                      site_id: "SITE-456"
+                      from_city_name: "Delhi"
+                      to_city_name: "Mumbai"
+                      amount: 2000.00
+                      claim_status: "Approved by PM"
+                  success: true
+  "{claim_id}":
+    approvals:
+      get:
+        summary: Get approval logs for a claim
+        description: Returns approval logs for a specific claim
+        parameters:
+          - in: path
+            name: claim_id
+            required: true
+            schema:
+              type: integer
+            description: The ID of the claim
+        responses:
+          "200":
+            description: Approval logs for the claim
+            content:
+              application/json:
+                schema:
+                  $ref: "../components/claims.yaml#/schemas/ClaimApprovalLogsResponse"
+                examples:
+                  success:
+                    value:
+                      code: 200
+                      message: Approval logs fetched successfully.
+                      data:
+                        - id: 1
+                          employee_id: 101
+                          employee_name: "John Doe"
+                          designation: "Engineer"
+                          status: "Submitted"
+                          pm:
+                            status: "Pending"
+                            remarks: "-"
+                          ops:
+                            status: "Pending"
+                            remarks: "-"
+    approve:
+      post:
+        summary: Approve claim (PM, OPS, Admin)
+        parameters:
+          - in: path
+            name: claim_id
+            required: true
+            schema:
+              type: integer
+            description: The ID of the claim
+        requestBody:
+          required: true
+          content:
+            application/json:
+              schema:
+                $ref: '../components/claims.yaml#/schemas/ClaimApprovalRequest'
+              examples:
+                approve:
+                  value:
+                    approved_amount: 1200.50
+                    remarks: "Approved after review"
+        responses:
+          '200':
+            description: Approval response
+            content:
+              application/json:
+                schema:
+                  $ref: '../components/claims.yaml#/schemas/ClaimApprovalResponse'
+                examples:
+                  success:
+                    value:
+                      code: 200
+                      message: "Claim approved successfully."
+                      data:
+                        claim_id: 123
+                        approved_amount: 1200.50
+                        remarks: "Approved by pm"
+                      success: true
+    approve-finance:
+      post:
+        summary: Approve claim (Finance)
+        parameters:
+          - in: path
+            name: claim_id
+            required: true
+            schema:
+              type: integer
+            description: The ID of the claim
+        requestBody:
+          required: true
+          content:
+            application/json:
+              schema:
+                $ref: '../components/claims.yaml#/schemas/ClaimApprovalRequest'
+              examples:
+                approve:
+                  value:
+                    approved_amount: 1500.00
+                    remarks: "Finance approved after verification"
+        responses:
+          '200':
+            description: Finance approval response
+            content:
+              application/json:
+                schema:
+                  $ref: '../components/claims.yaml#/schemas/ClaimApprovalResponse'
+                examples:
+                  success:
+                    value:
+                      code: 200
+                      message: "Claim approved by finance successfully."
+                      data:
+                        claim_id: 123
+                        approved_amount: 1500.00
+                        remarks: "Finance approved after verification"
+                      success: true
+
+
+"{site_id}":
+    details:
+     get:
+      summary: Get claims details for attendance page
+      description: Returns claim details for a site for attendance page
+      parameters:
+        - in: query
+          name: site_id
+          required: true
+          schema:
+            type: string
+          description: The ID of the site
+      responses:
+        "200":
+          description: Claims details for attendance page
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    expense_type:
+                      type: string
+                    amount:
+                      type: number
+                      format: float
+                    remarks:
+                      type: string
+                    pm_approved_amount:
+                      type: number
+                      format: float
+                    pm_remarks:
+                      type: string
+                    ops_approved_amount:
+                      type: number
+                      format: float
+                    ops_remarks:
+                      type: string
+              examples:
+                success:
+                  value:
+                    - expense_type: "Travel"
+                      amount: 1200.00
+                      remarks: "Cab from Chennai to Bangalore"
+                      pm_approved_amount: 1200.00
+                      pm_remarks: "Approved"
+                      ops_approved_amount: 1000.00
+                      ops_remarks: "Reduced as per policy"
+                    - expense_type: "Food"
+                      amount: 500.00
+                      remarks: "Lunch at site"
+                      pm_approved_amount: 500.00
+                      pm_remarks: "Approved"
+                      ops_approved_amount: 500.00
+                      ops_remarks: "Approved"
+"{employee_id}":
+   summary:
+    get:
+      summary: Get claim summary for an employee
+      description: Returns a summary of claims for a given employee
+      parameters:
+        - in: query
+          name: employee_id
+          required: true
+          schema:
+            type: integer
+          description: The ID of the employee
+      responses:
+        "200":
+          description: Claim summary for the employee
+          content:
+            application/json:
+              schema:
+                $ref: "../components/claims.yaml#/schemas/ClaimSummaryListResponse"
+              examples:
+                success:
+                  value:
+                    code: 200
+                    message: Claim summary fetched successfully.
+                    data:
+                      - id: 1
+                        date: "2024-06-01"
+                        site_id: "SITE-123"
+                        from_city_name: "Chennai"
+                        to_city_name: "Bangalore"
+                        amount: 1500.50
+                        status: "Submitted"
+                      - id: 2
+                        date: "2024-06-02"
+                        site_id: "SITE-456"
+                        from_city_name: "Delhi"
+                        to_city_name: "Mumbai"
+                        amount: 2000.00
+                        status: "Approved by PM"
+                      - id: 3
+                        date: "2024-06-03"
+                        site_id: "SITE-789"
+                        from_city_name: "Hyderabad"
+                        to_city_name: "Pune"
+                        amount: 1800.00
+                        status: "Approved by DH"
+                    success: true
+
+
+create:
+  post:
+    summary: Create a new claim
+    description: Submit a new claim (local or outstation)
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../components/claims.yaml#/schemas/CreateClaimRequest"
+          examples:
+            local:
+              value:
+                dates: ["2024-06-01", "2024-06-02"]
+                site_id: ["SITE-123", "SITE-124"]
+                project_id: "PROJ-001"
+                expense_option: "local"
+                from: "Chennai"
+                to: "Chennai"
+                expenses:
+                  - expense_type: "Transport"
+                    mode: "Auto/Local taxi"
+                    amount: 200
+                    receipt: "receipt1.jpg"
+                  - expense_type: "Daily Allowance"
+                    amount: 100
+                    receipt: "receipt2.jpg"
+            outstation:
+              value:
+                dates: ["2024-06-01", "2024-06-02"]
+                site_id: ["SITE-456", "SITE-457"]
+                project_id: "PROJ-002"
+                expense_option: "outstation"
+                from: "Delhi"
+                to: "Mumbai"
+                expenses:
+                  - expense_type: "Travelling"
+                    travelling_with: "Team"
+                    mode: "Cab"
+                    amount: 1500
+                    receipt: "receipt3.jpg"
+                  - expense_type: "Hotel"
+                    amount: 2000
+                    receipt: "receipt4.jpg"
+    responses:
+      "201":
+        description: Claim created successfully
+        content:
+          application/json:
+            schema:
+              $ref: "../components/claims.yaml#/schemas/CreateClaimResponse"
+            examples:
+              success:
+                value:
+                  id: 101
+                  employee_id: 1
+                  employee_name: "John Doe"
+                  project:
+                    id: "PROJ-002"
+                    name: "Project X"
+                  site_id: "SITE-456"
+                  expense_type: "Travelling"
+                  from: "Delhi"
+                  to: "Mumbai"
+                  total_amount: 3500
+                  status: "Submitted"
+                  created_at: "2024-06-01T10:00:00Z"
+disbursement:
+    get:
+      summary: Get list of disbursement
+      description: Returns a list of disbursements
+      responses:
+        "200":
+          description: List of disbursements
+          content:
+            application/json:
+              schema:
+                $ref: "../components/claims.yaml#/schemas/DisbursementListResponse"
+              examples:
+                success:
+                  value:
+                    code: 200
+                    message: Disbursement list fetched successfully.
+                    data:
+                      - employee_id: 101
+                        employee_name: "John Doe"
+                        reporting_manager: "Jane Smith"
+                        circle: "North"
+                        total_amount: 3500.00
+                        remarks: "All clear"
+                      - employee_id: 102
+                        employee_name: "Alice Brown"
+                        reporting_manager: "Bob White"
+                        circle: "South"
+                        total_amount: 4200.00
+                        remarks: "Pending documents"
+                    success: true
+    post:
+      summary: Disburse claim amount
+      description: Disburse claim amount to employee
+      parameters:
+        - in: query
+          name: employee_id
+          required: true
+          schema:
+            type: integer
+          description: The ID of the employee
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../components/claims.yaml#/schemas/DisbursementRequest'
+            examples:
+              disburse:
+                value:
+                  disbursement_amount: 2000.00
+                  remarks: "Disbursed for June expenses"
+      responses:
+        '200':
+          description: Disbursement response
+          content:
+            application/json:
+              schema:
+                $ref: '../components/claims.yaml#/schemas/DisbursementResponse'
+              examples:
+                success:
+                  value:
+                    employee_id: 101
+                    employee_name: "John Doe"
+                    amount_disbursed: 2000.00
+                    remarks: "Disbursed for June expenses"
+get-by-id:
+    get:
+      summary: Get claim by ID
+      description: Returns claim details for a given claim ID
+      parameters:
+        - in: query
+          name: id
+          required: true
+          schema:
+            type: integer
+          description: The ID of the claim
+      responses:
+        "200":
+          description: Claim details
+          content:
+            application/json:
+              schema:
+                $ref: "../components/claims.yaml#/schemas/ClaimById"
+              examples:
+                success:
+                  value:
+                    expense_type: "Travel"
+                    from: "Chennai"
+                    to: "Bangalore"
+                    employee_id: 101
+                    employee_name: "John Doe"
+                    amount: 1500.50
+                    site_id: ["SITE-123", "SITE-456"]
+                    amount_per_site: [1000.00, 500.50]
+edit:
+  put:
+    summary: Edit claim
+    description: Edit claim amount and remarks
+    parameters:
+      - in: query
+        name: id
+        required: true
+        schema:
+          type: integer
+        description: The ID of the claim
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/claims.yaml#/schemas/EditClaimRequest'
+          examples:
+            edit:
+              value:
+                amount: 1800.00
+                remarks: "Updated after review"
+    responses:
+      '200':
+        description: Edit claim response
+        content:
+          application/json:
+            schema:
+              $ref: '../components/claims.yaml#/schemas/EditClaimResponse'
+            examples:
+              success:
+                value:
+                  code: 200
+                  message: "Claim updated successfully."
+                  data:
+                    id: 101
+                    amount: 1800.00
+                    remarks: "Updated after review"
+                    site_id: ["SITE-123", "SITE-456"]
+                  success: true

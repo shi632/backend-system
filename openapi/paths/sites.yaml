@@ -1,0 +1,279 @@
+# Site related paths
+all:
+    get:
+        summary: Get all sites
+        responses:
+            "200":
+                description: List of all sites
+                content:
+                    application/json:
+                        schema:
+                            $ref: "../components/sites.yaml#/schemas/SitesResponse"
+                        examples:
+                            success:
+                                value:
+                                    code: 200
+                                    message: Sites fetched successfully
+                                    data:
+                                        page: 1
+                                        page_size: 10
+                                        total_count: 1
+                                        total_records: 1
+                                        total_pages: 1
+                                        sites:
+                                            - id: 20859648
+                                              site_id: I-HR-SIWA-ENB-9010
+                                              site_name: Motipura
+                                              address: Andheri West, Mumbai, Maharashtra 400047, India
+                                              latitude: 28.6315
+                                              longitude: 77.2167
+                                              circle:
+                                                  id: 48934850
+                                                  code: HR
+                                                  name: Haryana
+                                              project:
+                                                  id: 97067894
+                                                  name: NOKIA-HR-JIO-RF
+                                              is_active: 1
+                                              added_by:
+                                                  id: 49459346
+                                                  name: Jonson
+                                              created_at: "2024-05-26T10:00:00Z"
+                                            - id: 20859649
+                                              site_id: I-PB-SIWA-ENB-9011
+                                              site_name: Sector 17
+                                              address: Sector 17, Chandigarh, India
+                                              latitude: 30.7415
+                                              longitude: 76.7681
+                                              circle:
+                                                  id: 48934851
+                                                  code: PB
+                                                  name: Punjab
+                                              project:
+                                                  id: 97067895
+                                                  name: NOKIA-PB-JIO-RF
+                                              is_active: 1
+                                              added_by:
+                                                  id: 49459347
+                                                  name: Simran
+                                              created_at: "2024-05-27T10:00:00Z"
+                                            - id: 20859650
+                                              site_id: I-DL-SIWA-ENB-9012
+                                              site_name: Connaught Place
+                                              address: Connaught Place, New Delhi, Delhi 110001, India
+                                              latitude: 28.6315
+                                              longitude: 77.2167
+                                              circle:
+                                                  id: 48934852
+                                                  code: DL
+                                                  name: Delhi
+                                              project:
+                                                  id: 97067896
+                                                  name: NOKIA-DL-JIO-RF
+                                              is_active: 0
+                                              added_by:
+                                                  id: 49459348
+                                                  name: Rahul
+                                              created_at: "2024-05-28T10:00:00Z"
+                                    success: true
+site_id:
+    get:
+        summary: Get site by ID
+        parameters:
+            - in: path
+              name: id
+              required: true
+              schema:
+                  type: integer
+        responses:
+            "200":
+                description: Site details
+                content:
+                    application/json:
+                        schema:
+                            $ref: "../components/sites.yaml#/schemas/SiteResponse"
+                        examples:
+                            success:
+                                value:
+                                    code: 200
+                                    message: Project fetched successfully
+                                    data:
+                                        id: 20859648
+                                        site_id: I-HR-SIWA-9010
+                                        site_name: Motipura
+                                        address: Andheri West, Mumbai, Maharashtra 400047, India
+                                        latitude: 28.6315
+                                        longitude: 77.2167
+                                        circle:
+                                            id: 48934850
+                                            code: HR
+                                            name: Haryana
+                                        project:
+                                            id: 97067894
+                                            name: NOKIA-HR-JIO-RF
+                                        is_active: 1
+                                        added_by:
+                                            id: 49459346
+                                            name: Jonson
+                                        created_at: "2024-05-26T10:00:00Z"
+                                    success: true
+    put:
+        summary: Update a site by ID
+        description: Updates a site's details by its ID
+        parameters:
+            - in: path
+              name: id
+              required: true
+              schema:
+                  type: integer
+              description: The ID of the site
+        requestBody:
+            required: true
+            content:
+                application/json:
+                    schema:
+                        type: object
+                        properties:
+                            site_id:
+                                type: string
+                                example: I-HR-SIWA-ENB-9010
+                            site_name:
+                                type: string
+                                example: Motipura
+                            address:
+                                type: string
+                                example: Andheri West, Mumbai, Maharashtra 400047, India
+                            latitude:
+                                type: number
+                                format: float
+                                example: 28.6315
+                            longitude:
+                                type: number
+                                format: float
+                                example: 77.2167
+        responses:
+            "200":
+                description: Site updated successfully
+                content:
+                    application/json:
+                        schema:
+                            $ref: "../components/sites.yaml#/schemas/SiteResponse"
+                        examples:
+                            success:
+                                value:
+                                    code: 200
+                                    message: Project fetched successfully
+                                    data:
+                                        id: 20859648
+                                        site_id: I-HR-SIWA-ENB-9010
+                                        site_name: Motipura
+                                        address: Andheri West, Mumbai, Maharashtra 400047, India
+                                        latitude: 28.6315
+                                        longitude: 77.2167
+                                        is_active: 1
+                                        circle: null
+                                        project: null
+                                        added_by: null
+                                        created_at: null
+                                    success: true
+    delete:
+        summary: Delete a site by ID
+        description: Deletes a site by its ID
+        parameters:
+            - in: path
+              name: id
+              required: true
+              schema:
+                  type: integer
+              description: The ID of the site
+        responses:
+            "200":
+                description: Site deleted successfully
+                content:
+                    application/json:
+                        schema:
+                            $ref: "../components/sites.yaml#/schemas/SiteResponse"
+                        examples:
+                            success:
+                                value:
+                                    code: 200
+                                    message: Site deleted successfully
+                                    data:
+                                        id: 20859648
+                                        site_id: I-HR-SIWA-ENB-9010
+                                        site_name: Motipura
+                                        address: Andheri West, Mumbai, Maharashtra 400047, India
+                                        latitude: 19.1197
+                                        longitude: 72.8468
+                                        is_active: 0
+                                        circle: null
+                                        project: null
+                                        added_by: null
+                                        created_at: null
+                                    success: true
+manual:
+    post:
+        summary: Create a site manually
+        description: Create a new site with manual input
+        requestBody:
+            required: true
+            content:
+                application/json:
+                    schema:
+                        $ref: "../components/sites.yaml#/schemas/SiteManualCreateRequest"
+        responses:
+            "200":
+                description: Site added successfully
+                content:
+                    application/json:
+                        schema:
+                            $ref: "../components/sites.yaml#/schemas/SiteResponse"
+                        examples:
+                            success:
+                                value:
+                                    code: 200
+                                    message: Site added successfully
+                                    data:
+                                        id: 20859648
+                                        site_id: I-HR-SIWA-9010
+                                        site_name: Motipura
+                                        address: Andheri West, Mumbai, Maharashtra 400047, India
+                                        latitude: 28.6315
+                                        longitude: 77.2167
+                                        is_active: 1
+                                        circle: null
+                                        project: null
+                                        added_by: null
+                                        created_at: null
+                                    success: true
+bulk:
+    post:
+        summary: Add sites in bulk
+        description: Upload a file to add multiple sites at once
+        requestBody:
+            required: true
+            content:
+                multipart/form-data:
+                    schema:
+                        type: object
+                        properties:
+                            file:
+                                type: string
+                                format: binary
+                    encoding:
+                        file:
+                            contentType: application/octet-stream
+        responses:
+            "200":
+                description: Sites added successfully
+                content:
+                    application/json:
+                        schema:
+                            $ref: "../components/sites.yaml#/schemas/SitesBulkUploadResponse"
+                        examples:
+                            success:
+                                value:
+                                    code: 200
+                                    message: Sites added successfully
+                                    data: null
+                                    success: true

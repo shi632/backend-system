@@ -1,0 +1,52 @@
+name: CI/CD Pipeline
+
+on:
+    push:
+        branches:
+            - dev
+            - beta
+            - main
+
+jobs:
+    build-and-deploy:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Set up Python
+              uses: actions/setup-python@v5
+              with:
+                  python-version: "3.12"
+
+            - name: Copy files to server
+              uses: appleboy/scp-action@v0.1.7
+              with:
+                  host: ${{ github.ref == 'refs/heads/main' && secrets.PROD_SERVER_IP || github.ref == 'refs/heads/beta' && secrets.BETA_SERVER_IP || secrets.DEV_SERVER_IP }}
+                  username: ${{ github.ref == 'refs/heads/main' && secrets.PROD_SERVER_USER || github.ref == 'refs/heads/beta' && secrets.BETA_SERVER_USER || secrets.DEV_SERVER_USER }}
+                  key: ${{ github.ref == 'refs/heads/main' && secrets.PROD_SERVER_KEY || github.ref == 'refs/heads/beta' && secrets.BETA_SERVER_KEY || secrets.DEV_SERVER_KEY }}
+                  source: "."
+                  target: "~/wfms/wfms_backend"
+
+            - name: Deploy on server via SSH
+              uses: appleboy/ssh-action@v1.0.3
+              with:
+                  host: ${{ github.ref == 'refs/heads/main' && secrets.PROD_SERVER_IP || github.ref == 'refs/heads/beta' && secrets.BETA_SERVER_IP || secrets.DEV_SERVER_IP }}
+                  username: ${{ github.ref == 'refs/heads/main' && secrets.PROD_SERVER_USER || github.ref == 'refs/heads/beta' && secrets.BETA_SERVER_USER || secrets.DEV_SERVER_USER }}
+                  key: ${{ github.ref == 'refs/heads/main' && secrets.PROD_SERVER_KEY || github.ref == 'refs/heads/beta' && secrets.BETA_SERVER_KEY || secrets.DEV_SERVER_KEY }}
+                  script: |
+                      cd ~/wfms/wfms_backend
+                      docker compose down || true
+                      BRANCH_NAME="${{ github.ref_name }}"
+                      echo "Current branch: $BRANCH_NAME"
+                      if [ "$BRANCH_NAME" = "main" ]; then
+                        ENV_FILE=".env.production"
+                      elif [ "$BRANCH_NAME" = "beta" ]; then
+                        ENV_FILE=".env.beta"
+                      else
+                        ENV_FILE=".env.development"
+                      fi
+                      echo "Using env file: $ENV_FILE"
+                      export ENV_FILE=$ENV_FILE
+                      docker compose up -d --build

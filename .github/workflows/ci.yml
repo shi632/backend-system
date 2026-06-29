@@ -1,0 +1,41 @@
+name: CI Pipeline
+
+# Triggers the pipeline on push and pull request events
+on:
+    push:
+        branches:
+            - main
+    pull_request:
+        branches:
+            - main
+
+jobs:
+    lint-and-test:
+        runs-on: ubuntu-latest
+
+        steps:
+            # Checkout the code
+            - name: Checkout code
+              uses: actions/checkout@v3
+
+            # Set up Python environment
+            - name: Set up Python
+              uses: actions/setup-python@v4
+              with:
+                  python-version: "3.12" # Set to the appropriate version of Python
+
+            # Install dependencies
+            - name: Install dependencies
+              run: |
+                  python -m pip install --upgrade pip
+                  pip install -r requirements.txt  # Install project dependencies
+
+            # Run pre-commit hooks (flake8, black, pylint)
+            - name: Run pre-commit hooks
+              run: |
+                  pre-commit run --all-files
+
+            # Run tests
+            - name: Run tests
+              run: |
+                  pytest  # You can customize this based on your test setup

@@ -1,0 +1,40 @@
+update_role:
+    put:
+        summary: Update employee role
+        description: Mock endpoint to update the role of an employee
+        parameters:
+            - name: id
+              in: path
+              required: true
+              schema:
+                  type: integer
+        requestBody:
+            required: true
+            content:
+                application/json:
+                    schema:
+                        $ref: "../components/employee.yaml#/schemas/UpdateEmployeeRoleRequest"
+        responses:
+            "200":
+                description: Employee role updated successfully
+                content:
+                    application/json:
+                        schema:
+                            $ref: "../components/employee.yaml#/schemas/UpdateEmployeeRoleResponse"
+bulk:
+    post:
+        summary: Bulk add employees
+        description: Mock endpoint to add employees in bulk via Excel file
+        requestBody:
+            required: true
+            content:
+                multipart/form-data:
+                    schema:
+                        $ref: "../components/employee.yaml#/schemas/BulkEmployeeUpload"
+        responses:
+            "200":
+                description: Employees added successfully
+                content:
+                    application/json:
+                        schema:
+                            $ref: "../components/employee.yaml#/schemas/BulkEmployeeResponse"

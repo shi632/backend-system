@@ -1,0 +1,327 @@
+schemas:
+  Claim:
+    type: object
+    properties:
+      date:
+        type: string
+        format: date
+      employee_id:
+        type: integer
+      employee_name:
+        type: string
+      site_id:
+        type: string
+      from_city_name:
+        type: string
+      to_city_name:
+        type: string
+      amount:
+        type: number
+        format: float
+      claim_status:
+        type: string
+        enum: [Submitted, Approved by PM, Approved by DH]
+  ClaimListResponse:
+    type: object
+    properties:
+      code:
+        type: integer
+      message:
+        type: string
+      data:
+        type: array
+        items:
+          $ref: '#/schemas/Claim'
+      success:
+        type: boolean
+  ClaimApprovalLogs:
+    type: object
+    properties:
+      employee_id:
+        type: integer
+      employee_name:
+        type: string
+      designation:
+        type: string
+      status:
+        type: string
+        enum: [Submitted]
+      pm:
+        type: object
+        properties:
+          status:
+            type: string
+          remarks:
+            type: string
+      ops:
+        type: object
+        properties:
+          status:
+            type: string
+          remarks:
+            type: string
+  ClaimApprovalLogsResponse:
+    type: object
+    properties:
+      code:
+        type: integer
+      message:
+        type: string
+      data:
+        $ref: '#/schemas/ClaimApprovalLogs'
+      success:
+        type: boolean
+  ClaimSummary:
+    type: object
+    properties:
+      id:
+        type: integer
+      date:
+        type: string
+        format: date
+      site_id:
+        type: string
+      from_city_name:
+        type: string
+      to_city_name:
+        type: string
+      amount:
+        type: number
+        format: float
+      status:
+        type: string
+        enum: [Submitted, Approved by PM, Approved by DH]
+  ClaimSummaryListResponse:
+    type: object
+    properties:
+      code:
+        type: integer
+      message:
+        type: string
+      data:
+        type: array
+        items:
+          $ref: '#/schemas/ClaimSummary'
+      success:
+        type: boolean
+
+  CreateClaimRequest:
+    type: object
+    properties:
+      dates:
+        type: array
+        items:
+          type: string
+          format: date
+      site_id:
+        type: array
+        items:
+          type: string
+      project_id:
+        type: string
+      expense_option:
+        type: string
+        enum: [local, outstation]
+      from:
+        type: string
+      to:
+        type: string
+      expenses:
+        type: array
+        items:
+          type: object
+          properties:
+            expense_type:
+              type: string
+              enum: [Travelling, Daily Allowance, Hotel, Other, Transport]
+            travelling_with:
+              type: string
+              description: Only present if expense_type is Travelling
+            mode:
+              type: string
+              enum: [Auto/Local taxi, Bus, Bike, Cab, Car, Air]
+            amount:
+              type: number
+              format: float
+            receipt:
+              type: string
+              description: Receipt file name or URL
+            from:
+              type: string
+            to:
+              type: string
+  CreateClaimResponse:
+    type: object
+    properties:
+      id:
+        type: integer
+      employee_id:
+        type: integer
+      employee_name:
+        type: string
+      project:
+        type: object
+        properties:
+          id:
+            type: string
+          name:
+            type: string
+      site_id:
+        type: string
+      expense_type:
+        type: string
+      from:
+        type: string
+      to:
+        type: string
+      total_amount:
+        type: number
+        format: float
+      status:
+        type: string
+        enum: [Submitted, Approved by PM, Approved by DH]
+      created_at:
+        type: string
+        format: date-time
+  Disbursement:
+    type: object
+    properties:
+      employee_id:
+        type: integer
+      employee_name:
+        type: string
+      reporting_manager:
+        type: string
+      circle:
+        type: string
+      total_amount:
+        type: number
+        format: float
+      remarks:
+        type: string
+  DisbursementListResponse:
+    type: object
+    properties:
+      code:
+        type: integer
+      message:
+        type: string
+      data:
+        type: array
+        items:
+          $ref: '#/schemas/Disbursement'
+      success:
+        type: boolean
+  ClaimApprovalRequest:
+    type: object
+    properties:
+      approved_amount:
+        type: number
+        format: float
+        description: Amount approved by approver
+      remarks:
+        type: string
+        description: Remarks by approver
+    required:
+      - approved_amount
+  ClaimApprovalResponse:
+    type: object
+    properties:
+      code:
+        type: integer
+      message:
+        type: string
+      data:
+        type: object
+        properties:
+          claim_id:
+            type: integer
+          status:
+            type: string
+          approved_amount:
+            type: number
+            format: float
+          remarks:
+            type: string
+      success:
+        type: boolean
+  ClaimById:
+    type: object
+    properties:
+      expense_type:
+        type: string
+      from:
+        type: string
+      to:
+        type: string
+      employee_id:
+        type: integer
+      employee_name:
+        type: string
+      amount:
+        type: number
+        format: float
+      site_id:
+        type: array
+        items:
+          type: string
+      amount_per_site:
+        type: array
+        items:
+          type: number
+          format: float
+  EditClaimRequest:
+    type: object
+    properties:
+      amount:
+        type: number
+        format: float
+      remarks:
+        type: string
+    required:
+      - amount
+  EditClaimResponse:
+    type: object
+    properties:
+      code:
+        type: integer
+      message:
+        type: string
+      data:
+        type: object
+        properties:
+          id:
+            type: integer
+          amount:
+            type: number
+            format: float
+          remarks:
+            type: string
+          site_id:
+            type: array
+            items:
+              type: string
+      success:
+        type: boolean
+  DisbursementRequest:
+    type: object
+    properties:
+      disbursement_amount:
+        type: number
+        format: float
+      remarks:
+        type: string
+    required:
+      - disbursement_amount
+  DisbursementResponse:
+    type: object
+    properties:
+      employee_id:
+        type: integer
+      employee_name:
+        type: string
+      amount_disbursed:
+        type: number
+        format: float
+      remarks:
+        type: string

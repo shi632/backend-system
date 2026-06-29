@@ -1,0 +1,17 @@
+This is the Alembic environment for the Reimbursement database.
+
+-   Place migration scripts in the `versions/` directory.
+-   Use `alembic revision --autogenerate -m "message"` to create migrations.
+-   Use `alembic upgrade head` to apply migrations.
+
+**With custom config file:**
+
+-   Create migration:
+    ```
+    alembic -c alembic_reimbursement/alembic.ini revision --autogenerate -m "Your message"
+    ```
+-   Apply migration:
+    ```
+    alembic -c alembic_reimbursement/alembic.ini upgrade head
+    ```
+    

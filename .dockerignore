@@ -1,0 +1,7 @@
+env
+static
+
+# Ignore Firebase configuration files
+dev-firebase.json
+beta-firebase.json
+prod-firebase.json

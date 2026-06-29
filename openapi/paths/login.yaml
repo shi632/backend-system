@@ -1,0 +1,16 @@
+login:
+    post:
+        summary: User login
+        requestBody:
+            required: true
+            content:
+                application/json:
+                    schema:
+                        $ref: "../components/login.yaml#/schemas/LoginRequest"
+        responses:
+            "200":
+                description: Successful login
+                content:
+                    application/json:
+                        schema:
+                            $ref: "../components/login.yaml#/schemas/LoginResponse"

@@ -1,0 +1,65 @@
+schemas:
+    BulkEmployeeUpload:
+        type: object
+        properties:
+            role_id:
+                type: integer
+                example: 2948576
+            file:
+                type: string
+                format: binary
+    BulkEmployeeResponse:
+        type: object
+        properties:
+            code:
+                type: integer
+                example: 200
+            message:
+                type: string
+                example: Employees added successfully
+            data:
+                type: "null"
+                example: null
+            success:
+                type: boolean
+                example: true
+    UpdateEmployeeRoleRequest:
+        type: object
+        properties:
+            role_id:
+                type: integer
+                example: 94747345
+    UpdateEmployeeRoleResponse:
+        type: object
+        properties:
+            code:
+                type: integer
+                example: 200
+            message:
+                type: string
+                example: Employee role updated successfully
+            data:
+                type: object
+                properties:
+                    employee_id:
+                        type: integer
+                        example: 89458458
+                    employee_name:
+                        type: string
+                        example: Jonny
+                    role:
+                        type: object
+                        properties:
+                            id:
+                                type: integer
+                                example: 94859648
+                            name:
+                                type: string
+                                example: PM
+                    created_at:
+                        type: string
+                        format: date-time
+                        example: "2024-05-26T10:00:00Z"
+            success:
+                type: boolean
+                example: true

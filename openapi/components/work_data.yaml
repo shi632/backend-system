@@ -1,0 +1,1187 @@
+schemas:
+  WorkDataResponse:
+    type: object
+    properties:
+      code:
+        type: integer
+        example: 200
+      message:
+        type: string
+        example: "Work assignments fetched successfully"
+      data:
+        type: object
+        properties:
+          page:
+            type: integer
+            example: 1
+          page_size:
+            type: integer
+            example: 20
+          total_count:
+            type: integer
+            example: 13
+          total_records:
+            type: integer
+            example: 13
+          total_pages:
+            type: integer
+            example: 1
+          currency:
+            type: string
+            example: "INR"
+          total_wd_this_month:
+            type: number
+            example: 312577
+          wd_today:
+            type: number
+            example: 25377
+          active_resources:
+            type: integer
+            example: 63
+          active_site_today:
+            type: integer
+            example: 31
+          total_cost:
+            type: number
+            example: 51037
+          columns:
+            type: array
+            items:
+              type: string
+            example:
+              [
+                "start_date",
+                "end_date",
+                "site_id",
+                "circle",
+                "pm",
+                "project",
+                "visit_number",
+                "po_number",
+                "status",
+                "work_done",
+                "vendor",
+                "claims",
+                "salary",
+                "transport",
+                "material",
+                "misc",
+                "total_cost",
+                "delta",
+              ]
+          total_columns:
+            type: integer
+            example: 18
+          default_columns:
+            type: array
+            items:
+              type: string
+            example:
+              [
+                "start_date",
+                "end_date",
+                "site_id",
+                "circle",
+                "pm",
+                "project",
+                "visit_number",
+                "po_number",
+                "status",
+                "work_done",
+                "vendor",
+                "claims",
+                "salary",
+                "transport",
+                "material",
+                "misc",
+                "total_cost",
+                "delta",
+              ]
+          records:
+            type: array
+            items:
+              $ref: "#/schemas/WorkDataRecord"
+            example:
+              - work_site_id: 939090339032
+                site_uid: 652917813976
+                site_id: "MUM_XWO_901_3AC_B_HAT910CR731"
+                site_name: "DoTEx International"
+                po:
+                  id: 276331755566
+                  po_number: "143000"
+                project:
+                  id: 106652450867
+                  client: 758318306088
+                  name: "TestP"
+                circle:
+                  id: 602883010892
+                  name: "Chandigarh"
+                pm:
+                  id: 283948578604
+                  name: "Rakesh"
+                start_date: "2025-12-03"
+                end_date: "2025-12-03"
+                visit_no: 0
+                created_at: "2026-02-11T06:58:53.823341"
+                updated_at: "2026-02-11T06:58:53.823341"
+                work_done: 11101.25
+                vendor:
+                  id: 832832829210
+                  name: "Vendor-123"
+                  total_cost: 5001.35
+                claims:
+                  claimed_amount: 3500.78
+                  disbursed_amount: 3001.9
+                total_salary_cost: 740394.6
+                transport:
+                  claimed_amount: 3500.78
+                  disbursed_amount: 3001.9
+                material:
+                  claimed_amount: 3500.78
+                  disbursed_amount: 3001.9
+                misc: 2001.75
+                total_cost: 102345.56
+                net_value: 59603.35
+                status:
+                  code: 1
+                  label: "OPEN"
+                assignee:
+                  - id: 598092769043
+                    name: "Tashu  Goyal"
+                    start_date: "2025-12-03"
+                    type:
+                      - id: 387888710486
+                        name: "ONT Installation"
+                        activities:
+                          - id: 787884710003
+                            work_assignment_id: 945503492045
+                            name: "Line of Sight(LOS) Survey"
+                            status:
+                              code: 1
+                              label: "OPEN"
+                            work_done:
+                              amount: 3700
+                              status:
+                                code: 1
+                                label: "COMPLETED"
+                          - id: 8874027104001
+                            work_assignment_id: 143303492045
+                            name: "RF(Radio Frequency) Survey"
+                            status:
+                              code: 1
+                              label: "OPEN"
+                            work_done:
+                              amount: 3700
+                              status:
+                                code: 1
+                                label: "COMPLETED"
+                      - id: 218272036123
+                        name: "Fiber Cable Installation"
+                        activities:
+                          - id: 787884710003
+                            work_assignment_id: 945503492045
+                            name: "Line of Sight(LOS) Survey"
+                            status:
+                              code: 1
+                              label: "OPEN"
+                            work_done:
+                              amount: 3700
+                              status:
+                                code: 1
+                                label: "COMPLETED"
+                          - id: 8874027104001
+                            work_assignment_id: 143303492045
+                            name: "RF(Radio Frequency) Survey"
+                            status:
+                              code: 1
+                              label: "OPEN"
+                            work_done:
+                              amount: 3700
+                              status:
+                                code: 1
+                                label: "COMPLETED"
+                    vendor:
+                      id: 832832829210
+                      name: "Vendor-123"
+                      total_cost: 5001.35
+                    claims:
+                      claimed_amount: 3500.78
+                      disbursed_amount: 3001.9
+                    total_salary_cost: 740394.6
+                    transport:
+                      claimed_amount: 3500.78
+                      disbursed_amount: 3001.9
+                    material:
+                      claimed_amount: 3500.78
+                      disbursed_amount: 3001.9
+                    misc: 2001.75
+                    total_cost: 102345.56
+                    net_value: 39458.00
+                    assigned_by:
+                      id: 294511379152
+                      name: "Adminnew"
+                unassigned:
+                  - type:
+                      - id: 387888710486
+                        name: "ONT Installation"
+                        activities:
+                          - id: 787884710003
+                            work_assignment_id: 945503492045
+                            name: "Line of Sight(LOS) Survey"
+                            status: null
+                            work_done: null
+                          - id: 8874027104001
+                            work_assignment_id: 143303492045
+                            name: "RF(Radio Frequency) Survey"
+                            status: null
+                            work_done: null
+                      - id: 218272036123
+                        name: "Fiber Cable Installation"
+                        activities:
+                          - id: 787884710003
+                            work_assignment_id: 945503492045
+                            name: "Line of Sight(LOS) Survey"
+                            status: null
+                            work_done: null
+                          - id: 8874027104001
+                            work_assignment_id: 143303492045
+                            name: "RF(Radio Frequency) Survey"
+                            status: null
+                            work_done: null
+                    vendor: null
+                    claims: null
+                    total_salary_cost: 0
+                    transport: null
+                    material: null
+                    misc: 0
+                    total_cost: 0
+                    net_value: 0
+                    assigned_by: null
+      success:
+        type: boolean
+        example: true
+
+  WorkDataRecord:
+    type: object
+    properties:
+      work_site_id:
+        type: integer
+        example: 939090339032
+      site_uid:
+        type: integer
+        example: 652917813976
+      site_id:
+        type: string
+        example: "MUM_XWO_901_3AC_B_HAT910CR731"
+      site_name:
+        type: string
+        example: "DoTEx International"
+      po:
+        type: object
+        properties:
+          id:
+            type: integer
+            example: 276331755566
+          po_number:
+            type: string
+            example: "143000"
+      project:
+        type: object
+        properties:
+          id:
+            type: integer
+            example: 106652450867
+          client:
+            type: integer
+            example: 758318306088
+          name:
+            type: string
+            example: "TestP"
+      circle:
+        type: object
+        properties:
+          id:
+            type: integer
+            example: 602883010892
+          name:
+            type: string
+            example: "Chandigarh"
+      pm:
+        type: object
+        properties:
+          id:
+            type: integer
+            example: 283948578604
+          name:
+            type: string
+            example: "Rakesh"
+      start_date:
+        type: string
+        format: date
+        example: "2025-12-03"
+      end_date:
+        type: string
+        format: date
+        example: "2025-12-03"
+      visit_no:
+        type: integer
+        example: 0
+      created_at:
+        type: string
+        format: date-time
+        example: "2026-02-11T06:58:53.823341"
+      updated_at:
+        type: string
+        format: date-time
+        example: "2026-02-11T06:58:53.823341"
+      work_done:
+        type: number
+        example: 11101.25
+      vendor:
+        $ref: "#/schemas/VendorInfo"
+      claims:
+        $ref: "#/schemas/ClaimInfo"
+      total_salary_cost:
+        type: number
+        example: 740394.6
+      transport:
+        $ref: "#/schemas/ClaimInfo"
+      material:
+        $ref: "#/schemas/ClaimInfo"
+      misc:
+        type: number
+        example: 2001.75
+      total_cost:
+        type: number
+        example: 102345.56
+      net_value:
+        type: number
+        example: 59603.35
+      status:
+        $ref: "#/schemas/StatusInfo"
+      assignee:
+        type: array
+        items:
+          $ref: "#/schemas/Assignee"
+      unassigned:
+        type: array
+        items:
+          $ref: "#/schemas/UnassignedWork"
+
+  VendorInfo:
+    type: object
+    properties:
+      id:
+        type: integer
+        example: 832832829210
+      name:
+        type: string
+        example: "Vendor-123"
+      total_cost:
+        type: number
+        example: 5001.35
+
+  ClaimInfo:
+    type: object
+    properties:
+      claimed_amount:
+        type: number
+        example: 3500.78
+      disbursed_amount:
+        type: number
+        example: 3001.9
+
+  StatusInfo:
+    type: object
+    properties:
+      code:
+        type: integer
+        example: 1
+      label:
+        type: string
+        example: "OPEN"
+
+  Assignee:
+    type: object
+    properties:
+      id:
+        type: integer
+        example: 598092769043
+      name:
+        type: string
+        example: "Tashu  Goyal"
+      start_date:
+        type: string
+        format: date
+        example: "2025-12-03"
+      type:
+        type: array
+        items:
+          $ref: "#/schemas/WorkType"
+      vendor:
+        $ref: "#/schemas/VendorInfo"
+      claims:
+        $ref: "#/schemas/ClaimInfo"
+      total_salary_cost:
+        type: number
+        example: 740394.6
+      transport:
+        $ref: "#/schemas/ClaimInfo"
+      material:
+        $ref: "#/schemas/ClaimInfo"
+      misc:
+        type: number
+        example: 2001.75
+      total_cost:
+        type: number
+        example: 102345.56
+      net_value:
+        type: number
+        example: 39458.00
+      assigned_by:
+        type: object
+        properties:
+          id:
+            type: integer
+            example: 294511379152
+          name:
+            type: string
+            example: "Adminnew"
+
+  WorkType:
+    type: object
+    properties:
+      id:
+        type: integer
+        example: 387888710486
+      name:
+        type: string
+        example: "ONT Installation"
+      activities:
+        type: array
+        items:
+          type: object
+          properties:
+            id:
+              type: integer
+              example: 787884710003
+            work_assignment_id:
+              type: integer
+              example: 945503492045
+            name:
+              type: string
+              example: "Line of Sight(LOS) Survey"
+            status:
+              $ref: "#/schemas/StatusInfo"
+            work_done:
+              type: object
+              properties:
+                amount:
+                  type: number
+                  example: 3700
+                status:
+                  $ref: "#/schemas/StatusInfo"
+
+  UnassignedWork:
+    type: object
+    properties:
+      type:
+        type: array
+        items:
+          $ref: "#/schemas/WorkType"
+      vendor:
+        $ref: "#/schemas/VendorInfo"
+        nullable: true
+      claims:
+        $ref: "#/schemas/ClaimInfo"
+        nullable: true
+      total_salary_cost:
+        type: number
+        example: 0
+      transport:
+        $ref: "#/schemas/ClaimInfo"
+        nullable: true
+      material:
+        $ref: "#/schemas/ClaimInfo"
+        nullable: true
+      misc:
+        type: number
+        example: 0
+      total_cost:
+        type: number
+        example: 0
+      net_value:
+        type: number
+        example: 0
+      assigned_by:
+        type: object
+        nullable: true
+
+  MVSubmissionRequest:
+    type: array
+    items:
+      type: object
+      required:
+        - work_assignment_id
+      properties:
+        work_assignment_id:
+          type: integer
+          example: 937483459201
+    example:
+      - work_assignment_id: 937483459201
+      - work_assignment_id: 937483459201
+
+  MVSubmissionResponse:
+    type: object
+    properties:
+      code:
+        type: integer
+        example: 200
+      message:
+        type: string
+        example: "Work assignments fetched successfully"
+      data:
+        type: object
+        properties:
+          work_site_id:
+            type: integer
+            example: 937483459201
+      success:
+        type: boolean
+        example: true
+
+  SubmissionAllResponse:
+    type: object
+    properties:
+      code:
+        type: integer
+        example: 200
+      message:
+        type: string
+        example: "Work assignments fetched successfully"
+      data:
+        type: object
+        properties:
+          page:
+            type: integer
+            example: 1
+          page_size:
+            type: integer
+            example: 20
+          total_count:
+            type: integer
+            example: 13
+          total_records:
+            type: integer
+            example: 13
+          total_pages:
+            type: integer
+            example: 1
+          currency:
+            type: string
+            example: "INR"
+          total_wd_this_month:
+            type: number
+            example: 312577
+          wd_today:
+            type: number
+            example: 25377
+          active_resources:
+            type: integer
+            example: 63
+          active_site_today:
+            type: integer
+            example: 31
+          total_cost:
+            type: number
+            example: 51037
+          columns:
+            type: array
+            items:
+              type: string
+            example:
+              [
+                "start_date",
+                "end_date",
+                "site_id",
+                "circle",
+                "pm",
+                "project",
+                "visit_number",
+                "po_number",
+                "status",
+                "work_done",
+                "vendor",
+                "claims",
+                "salary",
+                "transport",
+                "material",
+                "misc",
+                "total_cost",
+                "delta",
+              ]
+          total_columns:
+            type: integer
+            example: 18
+          default_columns:
+            type: array
+            items:
+              type: string
+            example:
+              [
+                "start_date",
+                "end_date",
+                "site_id",
+                "circle",
+                "pm",
+                "project",
+                "visit_number",
+                "po_number",
+                "status",
+                "work_done",
+                "vendor",
+                "claims",
+                "salary",
+                "transport",
+                "material",
+                "misc",
+                "total_cost",
+                "delta",
+              ]
+          records:
+            type: array
+            items:
+              $ref: "#/schemas/SubmittedWorkDataRecord"
+            example:
+              - work_site_id: 939090339032
+                site_uid: 652917813976
+                site_id: "MUM_XWO_901_3AC_B_HAT910CR731"
+                site_name: "DoTEx International"
+                po: { id: 276331755566, po_number: "143000" }
+                project:
+                  { id: 106652450867, client: 758318306088, name: "TestP" }
+                circle: { id: 602883010892, name: "Chandigarh" }
+                pm: { id: 283948578604, name: "Rakesh" }
+                start_date: "2025-12-03"
+                end_date: "2025-12-03"
+                visit_no: 0
+                created_at: "2026-02-11T06:58:53.823341"
+                updated_at: "2026-02-11T06:58:53.823341"
+                work_done: 11101.25
+                vendor:
+                  { id: 832832829210, name: "Vendor-123", total_cost: 5001.35 }
+                claims: { claimed_amount: 3500.78, disbursed_amount: 3001.9 }
+                total_salary_cost: 740394.6
+                transport: { claimed_amount: 3500.78, disbursed_amount: 3001.9 }
+                material: { claimed_amount: 3500.78, disbursed_amount: 3001.9 }
+                misc: 2001.75
+                total_cost: 102345.56
+                net_value: 59603.35
+                status: { code: 1, label: "SUBMITTED" }
+                assignee:
+                  - id: 598092769043
+                    name: "Tashu  Goyal"
+                    start_date: "2025-12-03"
+                    type:
+                      - id: 387888710486
+                        name: "ONT Installation"
+                        activities:
+                          - id: 787884710003
+                            work_assignment_id: 945503492045
+                            name: "Line of Sight(LOS) Survey"
+                            status: { code: 1, label: "COMPLETED" }
+                            work_done:
+                              {
+                                amount: 3700,
+                                status: { code: 1, label: "COMPLETED" },
+                              }
+                          - id: 8874027104001
+                            work_assignment_id: 143303492045
+                            name: "RF(Radio Frequency) Survey"
+                            status: { code: 1, label: "COMPLETED" }
+                            work_done:
+                              {
+                                amount: 3700,
+                                status: { code: 1, label: "COMPLETED" },
+                              }
+                      - id: 218272036123
+                        name: "Fiber Cable Installation"
+                        activities:
+                          - id: 787884710003
+                            work_assignment_id: 945503492045
+                            name: "Line of Sight(LOS) Survey"
+                            status: { code: 1, label: "COMPLETED" }
+                            work_done:
+                              {
+                                amount: 3700,
+                                status: { code: 1, label: "COMPLETED" },
+                              }
+                          - id: 8874027104001
+                            work_assignment_id: 143303492045
+                            name: "RF(Radio Frequency) Survey"
+                            status: { code: 1, label: "COMPLETED" }
+                            work_done:
+                              {
+                                amount: 3700,
+                                status: { code: 1, label: "COMPLETED" },
+                              }
+                    vendor:
+                      {
+                        id: 832832829210,
+                        name: "Vendor-123",
+                        total_cost: 5001.35,
+                      }
+                    claims:
+                      { claimed_amount: 3500.78, disbursed_amount: 3001.9 }
+                    total_salary_cost: 740394.6
+                    transport:
+                      { claimed_amount: 3500.78, disbursed_amount: 3001.9 }
+                    material:
+                      { claimed_amount: 3500.78, disbursed_amount: 3001.9 }
+                    misc: 2001.75
+                    total_cost: 102345.56
+                    net_value: 39458
+                    assigned_by: { id: 294511379152, name: "Adminnew" }
+              - work_site_id: 939090339033
+                site_uid: 652917813977
+                site_id: "DEL_XWO_902_3AC_B_HAT911CR732"
+                site_name: "TechCorp Solutions"
+                po: { id: 276331755567, po_number: "143001" }
+                project:
+                  { id: 106652450868, client: 758318306089, name: "ProjectX" }
+                circle: { id: 602883010893, name: "Delhi" }
+                pm: { id: 283948578605, name: "Amit" }
+                start_date: "2025-12-04"
+                end_date: "2025-12-04"
+                visit_no: 1
+                created_at: "2026-02-12T07:15:22.823341"
+                updated_at: "2026-02-12T07:15:22.823341"
+                work_done: 15250.50
+                vendor:
+                  { id: 832832829211, name: "Vendor-456", total_cost: 6500.45 }
+                claims: { claimed_amount: 4200.88, disbursed_amount: 3800.90 }
+                total_salary_cost: 850500.8
+                transport:
+                  { claimed_amount: 4200.88, disbursed_amount: 3800.90 }
+                material: { claimed_amount: 4200.88, disbursed_amount: 3800.90 }
+                misc: 2500.85
+                total_cost: 125678.90
+                net_value: 72450.55
+                status: { code: 1, label: "SUBMITTED" }
+                assignee:
+                  - id: 598092769044
+                    name: "Rahul Sharma"
+                    start_date: "2025-12-04"
+                    type:
+                      - id: 387888710487
+                        name: "Site Survey"
+                        activities:
+                          - id: 787884710004
+                            work_assignment_id: 945503492046
+                            name: "Equipment Testing"
+                            status: { code: 1, label: "COMPLETED" }
+                            work_done:
+                              {
+                                amount: 4500,
+                                status: { code: 1, label: "COMPLETED" },
+                              }
+                          - id: 8874027104002
+                            work_assignment_id: 143303492046
+                            name: "Signal Strength Measurement"
+                            status: { code: 1, label: "COMPLETED" }
+                            work_done:
+                              {
+                                amount: 4500,
+                                status: { code: 1, label: "COMPLETED" },
+                              }
+                    vendor:
+                      {
+                        id: 832832829211,
+                        name: "Vendor-456",
+                        total_cost: 6500.45,
+                      }
+                    claims:
+                      { claimed_amount: 4200.88, disbursed_amount: 3800.90 }
+                    total_salary_cost: 850500.8
+                    transport:
+                      { claimed_amount: 4200.88, disbursed_amount: 3800.90 }
+                    material:
+                      { claimed_amount: 4200.88, disbursed_amount: 3800.90 }
+                    misc: 2500.85
+                    total_cost: 125678.90
+                    net_value: 48920.35
+                    assigned_by: { id: 294511379153, name: "Manager1" }
+              - work_site_id: 939090339034
+                site_uid: 652917813978
+                site_id: "BLR_XWO_903_3AC_B_HAT912CR733"
+                site_name: "InfoTech Hub"
+                po: { id: 276331755568, po_number: "143002" }
+                project:
+                  { id: 106652450869, client: 758318306090, name: "NetworkUp" }
+                circle: { id: 602883010894, name: "Bangalore" }
+                pm: { id: 283948578606, name: "Priya" }
+                start_date: "2025-12-05"
+                end_date: "2025-12-05"
+                visit_no: 2
+                created_at: "2026-02-13T08:30:45.823341"
+                updated_at: "2026-02-13T08:30:45.823341"
+                work_done: 18900.75
+                vendor:
+                  { id: 832832829212, name: "Vendor-789", total_cost: 7800.60 }
+                claims: { claimed_amount: 5100.95, disbursed_amount: 4700.50 }
+                total_salary_cost: 920600.5
+                transport:
+                  { claimed_amount: 5100.95, disbursed_amount: 4700.50 }
+                material: { claimed_amount: 5100.95, disbursed_amount: 4700.50 }
+                misc: 3200.90
+                total_cost: 148900.75
+                net_value: 85320.40
+                status: { code: 1, label: "SUBMITTED" }
+                assignee:
+                  - id: 598092769045
+                    name: "Neha Patel"
+                    start_date: "2025-12-05"
+                    type:
+                      - id: 387888710488
+                        name: "Cable Laying"
+                        activities:
+                          - id: 787884710005
+                            work_assignment_id: 945503492047
+                            name: "Trench Digging"
+                            status: { code: 1, label: "COMPLETED" }
+                            work_done:
+                              {
+                                amount: 5200,
+                                status: { code: 1, label: "COMPLETED" },
+                              }
+                          - id: 8874027104003
+                            work_assignment_id: 143303492047
+                            name: "Cable Installation"
+                            status: { code: 1, label: "COMPLETED" }
+                            work_done:
+                              {
+                                amount: 5200,
+                                status: { code: 1, label: "COMPLETED" },
+                              }
+                    vendor:
+                      {
+                        id: 832832829212,
+                        name: "Vendor-789",
+                        total_cost: 7800.60,
+                      }
+                    claims:
+                      { claimed_amount: 5100.95, disbursed_amount: 4700.50 }
+                    total_salary_cost: 920600.5
+                    transport:
+                      { claimed_amount: 5100.95, disbursed_amount: 4700.50 }
+                    material:
+                      { claimed_amount: 5100.95, disbursed_amount: 4700.50 }
+                    misc: 3200.90
+                    total_cost: 148900.75
+                    net_value: 58410.25
+                    assigned_by: { id: 294511379154, name: "Manager2" }
+              - work_site_id: 939090339035
+                site_uid: 652917813979
+                site_id: "HYD_XWO_904_3AC_B_HAT913CR734"
+                site_name: "Digital Solutions"
+                po: { id: 276331755569, po_number: "143003" }
+                project:
+                  { id: 106652450870, client: 758318306091, name: "FiberNet" }
+                circle: { id: 602883010895, name: "Hyderabad" }
+                pm: { id: 283948578607, name: "Vijay" }
+                start_date: "2025-12-06"
+                end_date: "2025-12-06"
+                visit_no: 3
+                created_at: "2026-02-14T09:45:33.823341"
+                updated_at: "2026-02-14T09:45:33.823341"
+                work_done: 22500.80
+                vendor:
+                  { id: 832832829213, name: "Vendor-101", total_cost: 9200.75 }
+                claims: { claimed_amount: 6300.70, disbursed_amount: 5900.30 }
+                total_salary_cost: 1050700.9
+                transport:
+                  { claimed_amount: 6300.70, disbursed_amount: 5900.30 }
+                material: { claimed_amount: 6300.70, disbursed_amount: 5900.30 }
+                misc: 4100.65
+                total_cost: 178500.60
+                net_value: 98750.45
+                status: { code: 1, label: "SUBMITTED" }
+                assignee:
+                  - id: 598092769046
+                    name: "Suresh Kumar"
+                    start_date: "2025-12-06"
+                    type:
+                      - id: 387888710489
+                        name: "Equipment Setup"
+                        activities:
+                          - id: 787884710006
+                            work_assignment_id: 945503492048
+                            name: "Router Configuration"
+                            status: { code: 1, label: "COMPLETED" }
+                            work_done:
+                              {
+                                amount: 6100,
+                                status: { code: 1, label: "COMPLETED" },
+                              }
+                          - id: 8874027104004
+                            work_assignment_id: 143303492048
+                            name: "Network Testing"
+                            status: { code: 1, label: "COMPLETED" }
+                            work_done:
+                              {
+                                amount: 6100,
+                                status: { code: 1, label: "COMPLETED" },
+                              }
+                    vendor:
+                      {
+                        id: 832832829213,
+                        name: "Vendor-101",
+                        total_cost: 9200.75,
+                      }
+                    claims:
+                      { claimed_amount: 6300.70, disbursed_amount: 5900.30 }
+                    total_salary_cost: 1050700.9
+                    transport:
+                      { claimed_amount: 6300.70, disbursed_amount: 5900.30 }
+                    material:
+                      { claimed_amount: 6300.70, disbursed_amount: 5900.30 }
+                    misc: 4100.65
+                    total_cost: 178500.60
+                    net_value: 68920.50
+                    assigned_by: { id: 294511379155, name: "Manager3" }
+              - work_site_id: 939090339036
+                site_uid: 652917813980
+                site_id: "PUN_XWO_905_3AC_B_HAT914CR735"
+                site_name: "Smart Systems"
+                po: { id: 276331755570, po_number: "143004" }
+                project:
+                  { id: 106652450871, client: 758318306092, name: "ConnectPro" }
+                circle: { id: 602883010896, name: "Pune" }
+                pm: { id: 283948578608, name: "Anjali" }
+                start_date: "2025-12-07"
+                end_date: "2025-12-07"
+                visit_no: 4
+                created_at: "2026-02-15T10:20:18.823341"
+                updated_at: "2026-02-15T10:20:18.823341"
+                work_done: 26700.90
+                vendor:
+                  { id: 832832829214, name: "Vendor-202", total_cost: 10500.85 }
+                claims: { claimed_amount: 7500.80, disbursed_amount: 7100.40 }
+                total_salary_cost: 1180800.7
+                transport:
+                  { claimed_amount: 7500.80, disbursed_amount: 7100.40 }
+                material: { claimed_amount: 7500.80, disbursed_amount: 7100.40 }
+                misc: 5200.75
+                total_cost: 198700.80
+                net_value: 112450.60
+                status: { code: 1, label: "SUBMITTED" }
+                assignee:
+                  - id: 598092769047
+                    name: "Kiran Reddy"
+                    start_date: "2025-12-07"
+                    type:
+                      - id: 387888710490
+                        name: "Integration Testing"
+                        activities:
+                          - id: 787884710007
+                            work_assignment_id: 945503492049
+                            name: "System Integration"
+                            status: { code: 1, label: "COMPLETED" }
+                            work_done:
+                              {
+                                amount: 7200,
+                                status: { code: 1, label: "COMPLETED" },
+                              }
+                          - id: 8874027104005
+                            work_assignment_id: 143303492049
+                            name: "Performance Testing"
+                            status: { code: 1, label: "COMPLETED" }
+                            work_done:
+                              {
+                                amount: 7200,
+                                status: { code: 1, label: "COMPLETED" },
+                              }
+                    vendor:
+                      {
+                        id: 832832829214,
+                        name: "Vendor-202",
+                        total_cost: 10500.85,
+                      }
+                    claims:
+                      { claimed_amount: 7500.80, disbursed_amount: 7100.40 }
+                    total_salary_cost: 1180800.7
+                    transport:
+                      { claimed_amount: 7500.80, disbursed_amount: 7100.40 }
+                    material:
+                      { claimed_amount: 7500.80, disbursed_amount: 7100.40 }
+                    misc: 5200.75
+                    total_cost: 198700.80
+                    net_value: 78550.70
+                    assigned_by: { id: 294511379156, name: "Manager4" }
+      success:
+        type: boolean
+        example: true
+
+  SubmittedWorkDataRecord:
+    type: object
+    properties:
+      work_site_id:
+        type: integer
+      site_uid:
+        type: integer
+      site_id:
+        type: string
+      site_name:
+        type: string
+      po:
+        type: object
+        properties:
+          id:
+            type: integer
+          po_number:
+            type: string
+      project:
+        type: object
+        properties:
+          id:
+            type: integer
+          client:
+            type: integer
+          name:
+            type: string
+      circle:
+        type: object
+        properties:
+          id:
+            type: integer
+          name:
+            type: string
+      pm:
+        type: object
+        properties:
+          id:
+            type: integer
+          name:
+            type: string
+      start_date:
+        type: string
+        format: date
+      end_date:
+        type: string
+        format: date
+      visit_no:
+        type: integer
+      created_at:
+        type: string
+        format: date-time
+      updated_at:
+        type: string
+        format: date-time
+      work_done:
+        type: number
+      vendor:
+        $ref: "#/schemas/VendorInfo"
+      claims:
+        $ref: "#/schemas/ClaimInfo"
+      total_salary_cost:
+        type: number
+      transport:
+        $ref: "#/schemas/ClaimInfo"
+      material:
+        $ref: "#/schemas/ClaimInfo"
+      misc:
+        type: number
+      total_cost:
+        type: number
+      net_value:
+        type: number
+      status:
+        $ref: "#/schemas/StatusInfo"
+      assignee:
+        type: array
+        items:
+          $ref: "#/schemas/Assignee"
+
+  LockSubmissionsRequest:
+    type: array
+    items:
+      type: object
+      required:
+        - work_site_id
+        - work_assignment_id
+      properties:
+        work_site_id:
+          type: integer
+          example: 437483459203
+        work_assignment_id:
+          type: array
+          items:
+            type: object
+            required:
+              - id
+            properties:
+              id:
+                type: integer
+                example: 937483459201
+    example:
+      - work_site_id: 437483459203
+        work_assignment_id:
+          - id: 937483459201
+
+  LockSubmissionsResponse:
+    type: object
+    properties:
+      code:
+        type: integer
+        example: 200
+      message:
+        type: string
+        example: "Work done submitted successfully"
+      data:
+        type: "null"
+        example: null
+      success:
+        type: boolean
+        example: true
+
+  RevertSubmissionsRequest:
+    type: array
+    items:
+      type: object
+      required:
+        - work_site_id
+        - work_assignment_id
+      properties:
+        work_site_id:
+          type: integer
+          example: 437483459203
+        work_assignment_id:
+          type: array
+          items:
+            type: object
+            required:
+              - id
+            properties:
+              id:
+                type: integer
+                example: 937483459201
+    example:
+      - work_site_id: 437483459203
+        work_assignment_id:
+          - id: 937483459201
+
+  RevertSubmissionsResponse:
+    type: object
+    properties:
+      code:
+        type: integer
+        example: 200
+      message:
+        type: string
+        example: "Work submissions reverted successfully"
+      data:
+        type: "null"
+        example: null
+      success:
+        type: boolean
+        example: true

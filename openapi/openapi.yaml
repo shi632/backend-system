@@ -1,0 +1,121 @@
+# Main OpenAPI entry point
+openapi: 3.0.3
+info:
+    title: Onaqt Trial API Mock
+    version: 1.0.0
+    description: Mock API for Onaqt
+servers:
+    - url: http://localhost:4010
+paths:
+    /login:
+        $ref: "./paths/login.yaml#/login"
+    /circle/all:
+        $ref: "./paths/circles.yaml#/all"
+    /circle/{id}:
+        $ref: "./paths/circles.yaml#/circle_id"
+    /circle/add:
+        $ref: "./paths/circles.yaml#/add"
+    /project/all:
+        $ref: "./paths/projects.yaml#/all"
+    /project/{id}:
+        $ref: "./paths/projects.yaml#/project_id"
+    /project/add:
+        $ref: "./paths/projects.yaml#/add"
+    /site/all:
+        $ref: "./paths/sites.yaml#/all"
+    /site/{id}:
+        $ref: "./paths/sites.yaml#/site_id"
+    /site/manual:
+        $ref: "./paths/sites.yaml#/manual"
+    /site/bulk:
+        $ref: "./paths/sites.yaml#/bulk"
+    /employee/update-role/{id}:
+        $ref: "./paths/employee.yaml#/update_role"
+    /employee/bulk:
+        $ref: "./paths/employee.yaml#/bulk"
+    /role/{id}:
+        $ref: "./paths/roles.yaml#/update_role"
+    /work/accept/{work_site_id}:
+        $ref: "./paths/work.yaml#/work/accept"
+    /work/end:
+        $ref: "./paths/work.yaml#/work/end"
+    /work/site/{work_site_id}/types:
+        $ref: "./paths/work.yaml#/work/site/{work_site_id}/types"
+    /claims:
+        $ref: "./paths/claim.yaml#/claims"
+    /claims/{claim_id}/approvals:
+        $ref: "./paths/claim.yaml#/claims/{claim_id}/approvals"
+    /claims/{site_id}/details:
+        $ref: "./paths/claim.yaml#/{site_id}/details"
+    /claims/summary:
+        $ref: "./paths/claim.yaml#/{employee_id}/summary"
+    /claims/create:
+        $ref: "./paths/claim.yaml#/create"
+    /claims/disbursement:
+        $ref: "./paths/claim.yaml#/disbursement"
+    /claims/{claim_id}/approve:
+        $ref: "./paths/claim.yaml#/claims/{claim_id}/approve"
+    /claims/{claim_id}/approve-finance:
+        $ref: "./paths/claim.yaml#/claims/{claim_id}/approve-finance"
+    /claims/get-by-id:
+        $ref: "./paths/claim.yaml#/get-by-id"
+    /claims/edit:
+        $ref: "./paths/claim.yaml#/edit"
+    /wd/all:
+        $ref: "./paths/work_data.yaml#/all"
+    /wd/submission/mv:
+        $ref: "./paths/work_data.yaml#/mv_submission"
+    /wd/submission/all:
+        $ref: "./paths/work_data.yaml#/submission_all"
+    /wd/submission/lock:
+        $ref: "./paths/work_data.yaml#/submissions_lock"
+    /wd/submission/revert:
+        $ref: "./paths/work_data.yaml#/submission_revert"
+    /wcc/all:
+        $ref: "./paths/wcc.yaml#/all"
+    /wcc/submit:
+        $ref: "./paths/wcc.yaml#/submit"
+components:
+    schemas:
+        LoginResponse:
+            $ref: "./components/login.yaml#/schemas/LoginResponse"
+        CirclesResponse:
+            $ref: "./components/circles.yaml#/schemas/CirclesResponse"
+        ProjectsResponse:
+            $ref: "./components/projects.yaml#/schemas/ProjectsResponse"
+        SitesResponse:
+            $ref: "./components/sites.yaml#/schemas/SitesResponse"
+        SiteResponse:
+            $ref: "./components/sites.yaml#/schemas/SiteResponse"
+        UpdateRoleRequest:
+            $ref: "./components/roles.yaml#/schemas/UpdateRoleRequest"
+        UpdateRoleResponse:
+            $ref: "./components/roles.yaml#/schemas/UpdateRoleResponse"
+        AcceptWorkResponse:
+            $ref: "./components/work.yaml#/schemas/AcceptWorkResponse"
+        EndWorkRequest:
+            $ref: "./components/work.yaml#/schemas/EndWorkRequest"
+        EndWorkResponse:
+            $ref: "./components/work.yaml#/schemas/EndWorkResponse"
+        WorkSiteTypesResponse:
+            $ref: "./components/work.yaml#/schemas/WorkSiteTypesResponse"
+        Claim:
+            $ref: "./components/claims.yaml#/schemas/Claim"
+        ClaimListResponse:
+            $ref: "./components/claims.yaml#/schemas/ClaimListResponse"
+        ClaimApprovalLogs:
+            $ref: "./components/claims.yaml#/schemas/ClaimApprovalLogs"
+        ClaimApprovalLogsResponse:
+            $ref: "./components/claims.yaml#/schemas/ClaimApprovalLogsResponse"
+        CreateClaimRequest:
+            $ref: "./components/claims.yaml#/schemas/CreateClaimRequest"
+        CreateClaimResponse:
+            $ref: "./components/claims.yaml#/schemas/CreateClaimResponse"
+        WorkDataResponse:
+            $ref: "./components/work_data.yaml#/schemas/WorkDataResponse"
+        WCCAllResponse:
+            $ref: "./components/wcc.yaml#/schemas/WCCAllResponse"
+        WCCSubmitRequest:
+            $ref: "./components/wcc.yaml#/schemas/WCCSubmitRequest"
+        WCCSubmitResponse:
+            $ref: "./components/wcc.yaml#/schemas/WCCSubmitResponse"

@@ -1,0 +1,172 @@
+# Site related schemas
+schemas:
+    Site:
+        type: object
+        properties:
+            id:
+                type: integer
+                example: 20859648
+            site_id:
+                type: string
+                example: I-HR-SIWA-ENB-9010
+            site_name:
+                type: string
+                example: Motipura
+            address:
+                type: string
+                example: Andheri West, Mumbai, Maharashtra 400047, India
+            latitude:
+                type: number
+                format: float
+                example: 0.0
+            longitude:
+                type: number
+                format: float
+                example: 0.0
+            circle:
+                type: object
+                properties:
+                    id:
+                        type: integer
+                        example: 48934850
+                    code:
+                        type: string
+                        example: HR
+                    name:
+                        type: string
+                        example: Haryana
+            project:
+                type: object
+                properties:
+                    id:
+                        type: integer
+                        example: 97067894
+                    name:
+                        type: string
+                        example: NOKIA-HR-JIO-RF
+            is_active:
+                type: integer
+                example: 1
+            added_by:
+                type: object
+                properties:
+                    id:
+                        type: integer
+                        example: 49459346
+                    name:
+                        type: string
+                        example: Jonson
+            created_at:
+                type: string
+                format: date-time
+                example: 2024-05-26T10:00:00Z
+    SiteResponse:
+        type: object
+        properties:
+            code:
+                type: integer
+                example: 200
+            message:
+                type: string
+                example: Project fetched successfully
+            data:
+                $ref: "#/schemas/Site"
+            success:
+                type: boolean
+                example: true
+    SitesResponse:
+        type: object
+        properties:
+            code:
+                type: integer
+                example: 200
+            message:
+                type: string
+                example: Sites fetched successfully
+            data:
+                type: object
+                properties:
+                    page:
+                        type: integer
+                        example: 1
+                    page_size:
+                        type: integer
+                        example: 10
+                    total_count:
+                        type: integer
+                        example: 1
+                    total_records:
+                        type: integer
+                        example: 1
+                    total_pages:
+                        type: integer
+                        example: 1
+                    sites:
+                        type: array
+                        items:
+                            $ref: "#/schemas/Site"
+            success:
+                type: boolean
+                example: true
+    SiteUpdateRequest:
+        type: object
+        properties:
+            site_id:
+                type: string
+                example: I-HR-SIWA-ENB-9010
+            site_name:
+                type: string
+                example: Motipura
+            address:
+                type: string
+                example: Andheri West, Mumbai, Maharashtra 400047, India
+            latitude:
+                type: number
+                format: float
+                example: 0.0
+            longitude:
+                type: number
+                format: float
+                example: 0.0
+    SiteManualCreateRequest:
+        type: object
+        properties:
+            site_id:
+                type: string
+                example: I-MU-MUMB-FSA-0433
+            site_name:
+                type: string
+                example: Sathiala
+            address:
+                type: string
+                example: Nichar, Himachal Pradesh 172104, India
+            latitude:
+                type: number
+                format: float
+                example: 19.1197
+            longitude:
+                type: number
+                format: float
+                example: 72.8468
+            circle_id:
+                type: integer
+                example: 9494584
+            project_id:
+                type: integer
+                example: 4384383
+    SitesBulkUploadResponse:
+        type: object
+        properties:
+            code:
+                type: integer
+                example: 200
+            message:
+                type: string
+                example: Sites added successfully
+            data:
+                type: string
+                nullable: true
+                example: null
+            success:
+                type: boolean
+                example: true

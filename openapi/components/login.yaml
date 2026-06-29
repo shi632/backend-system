@@ -1,0 +1,87 @@
+schemas:
+    LoginRequest:
+        type: object
+        properties:
+            email:
+                type: string
+                example: admin@atvantiq.com
+            password:
+                type: string
+                example: admin@123
+    LoginResponse:
+        type: object
+        properties:
+            code:
+                type: integer
+                example: 200
+            message:
+                type: string
+                example: Login successful
+            data:
+                type: object
+                properties:
+                    access_token:
+                        type: string
+                        example: mock_access_token
+                    refresh_token:
+                        type: string
+                        example: mock_refresh_token
+                    user:
+                        type: object
+                        properties:
+                            user_id:
+                                type: string
+                                example: mock_user_id
+                            email:
+                                type: string
+                                example: admin@atvantiq.com
+                            full_name:
+                                type: string
+                                example: Admin User
+                            role:
+                                type: string
+                                example: admin
+            success:
+                type: boolean
+                example: true
+    TrialsListResponse:
+        type: object
+        properties:
+            code:
+                type: integer
+                example: 200
+            message:
+                type: string
+                example: Trials fetched successfully
+            data:
+                type: array
+                items:
+                    type: object
+                    properties:
+                        id:
+                            type: integer
+                            example: 1
+                        name:
+                            type: string
+                            example: Mock Trial 1
+                        status:
+                            type: string
+                            example: Recruiting
+                        type:
+                            type: string
+                            example: Type A
+                        trial_uid:
+                            type: string
+                            example: T-0001
+                        start_date:
+                            type: string
+                            example: 2024-01-01
+                        end_date:
+                            type: string
+                            example: 2024-12-31
+                        approved_by:
+                            type: string
+                            example: admin
+                        created_at:
+                            type: string
+                            example: 2024-01-01T00:00:00Z

@@ -1,0 +1,27 @@
+.vscode
+__pycache__/
+
+.DS_Store
+
+# Static files
+static/
+
+# python library files
+env
+
+# environment files
+.env
+.env.production
+.env.development
+.env.beta
+.env.demo
+
+# firebase files
+firebase.json
+dev-firebase.json
+beta-firebase.json
+prod-firebase.json
+demo-firebase.json
+
+# Redis dump file
+dump.rdb

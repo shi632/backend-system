@@ -1,0 +1,154 @@
+work:
+  accept:
+    put:
+      summary: Accept a work/task by work_id
+      description: Accept a work/task by its ID
+      parameters:
+        - in: path
+          name: work_site_id
+          required: true
+          schema:
+            type: integer
+          description: The ID of the work/task to accept
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              # No body required for accept, but you can add fields if needed
+      responses:
+        "200":
+          description: Task accepted successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "../components/work.yaml#/schemas/AcceptWorkResponse"
+              examples:
+                success:
+                  value:
+                    code: 200
+                    message: Task accepted successfully.
+                    data:
+                      id: 315603982656
+                      site_id: "ABC-11244"
+                      name: "Testing by simar QA"
+                      project:
+                        id: 898605849880
+                        name: "HMT-POWER-220"
+                      circle:
+                        id: 688818501359
+                        code: "TN"
+                        name: "tamil nadu"
+                      status:
+                        code: 1
+                        label: "OPEN"
+                      type:
+                        - id: 389964340690
+                          name: "vivo"
+                          status:
+                            code: 1
+                            label: "OPEN"
+                          assigned_at: "2025-12-19T11:02:06.153688"
+                        - id: 332908318967
+                          name: "airtel"
+                          status:
+                            code: 1
+                            label: "OPEN"
+                          assigned_at: "2025-12-19T11:02:06.153688"
+                        - id: 535756740182
+                          name: "Installation"
+                          status:
+                            code: 1
+                            label: "OPEN"
+                          assigned_at: "2025-12-19T11:02:06.153688"
+                    success: true
+  end:
+    post:
+      summary: End a work/task
+      description: Record the end of a work/task with location and remarks
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "../components/work.yaml#/schemas/EndWorkRequest"
+            examples:
+              example:
+                value:
+                  - work_site_id: 0
+                    type_id: 1
+                    latitude: 0
+                    longitude: 0
+                    status: 0
+                    remarks: string
+      responses:
+        "200":
+          description: Work end recorded successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "../components/work.yaml#/schemas/EndWorkResponse"
+              examples:
+                success:
+                  value:
+                    code: 200
+                    message: Work end recorded successfully.
+                    data:
+                      work_site_id: 123
+                      type:
+                        - id: 894895
+                          name: airtel
+                          status: COMPLETED
+                          ended_at: "2024-06-01T12:34:56Z"
+                          ended_latitude: 28.6315
+                          ended_longitude: 77.2167
+                          remarks: Work completed
+                    success: true
+  site:
+    "{work_site_id}":
+      types:
+        get:
+          summary: Get types assigned to a work site
+          description: Returns all types assigned to a work site with their status and assignment time
+          parameters:
+            - in: path
+              name: work_site_id
+              required: true
+              schema:
+                type: integer
+              description: The ID of the work site
+          responses:
+            "200":
+              description: Types assigned to the work site
+              content:
+                application/json:
+                  schema:
+                    $ref: "../components/work.yaml#/schemas/WorkSiteTypesResponse"
+                  examples:
+                    success:
+                      value:
+                        code: 200
+                        message: Work end recorded successfully.
+                        data:
+                          work_site_id: 843844034434
+                          type:
+                            - id: 389964340690
+                              name: vivo
+                              status:
+                                code: 1
+                                label: OPEN
+                              assigned_at: "2025-12-19T11:02:06.153688"
+                            - id: 332908318967
+                              name: airtel
+                              status:
+                                code: 1
+                                label: OPEN
+                              assigned_at: "2025-12-19T11:02:06.153688"
+                            - id: 535756740182
+                              name: Installation
+                              status:
+                                code: 1
+                                label: OPEN
+                              assigned_at: "2025-12-19T11:02:06.153688"
+                        success: true

@@ -1,0 +1,260 @@
+schemas:
+  WCCAllResponseWrapper:
+    type: object
+    properties:
+      code:
+        type: integer
+        example: 200
+      message:
+        type: string
+        example: "WCC records fetched successfully"
+      data:
+        $ref: "#/schemas/WCCAllResponse"
+      success:
+        type: boolean
+        example: true
+  WCCAllResponse:
+    type: object
+    properties:
+      page:
+        type: integer
+        example: 1
+      page_size:
+        type: integer
+        example: 20
+      total_count:
+        type: integer
+        example: 13
+      total_records:
+        type: integer
+        example: 13
+      total_pages:
+        type: integer
+        example: 1
+      columns:
+        type: array
+        items:
+          type: string
+        example:
+          [
+            "date",
+            "site_id",
+            "sign_completion_date",
+            "work_done",
+            "wcc_submit_date",
+            "wcc_recieve_date",
+            "wcc_status",
+            "wcc_no",
+            "wcc_recieving_amt",
+            "remarks",
+            "invoice_no",
+          ]
+      total_columns:
+        type: integer
+        example: 11
+      default_columns:
+        type: array
+        items:
+          type: string
+        example:
+          [
+            "date",
+            "site_id",
+            "sign_completion_date",
+            "work_done",
+            "wcc_submit_date",
+            "wcc_recieve_date",
+            "wcc_status",
+            "wcc_no",
+            "wcc_recieving_amt",
+            "remarks",
+            "invoice_no",
+          ]
+      po:
+        type: object
+        properties:
+          po_id:
+            type: integer
+            example: 748930287467
+          po_number:
+            type: string
+            example: "PO-83958"
+          po_date:
+            type: string
+            example: ""
+          quantity:
+            type: integer
+            example: 100
+          remaining_qty:
+            type: integer
+            example: 70
+          used_qty:
+            type: integer
+            example: 30
+          location:
+            type: string
+            example: "Haryana"
+          valid_from:
+            type: string
+            example: "2025-12-15"
+          valid_to:
+            type: string
+            example: "2026-01-29"
+          client_id:
+            type: object
+            properties:
+              id:
+                type: string
+                example: "758318306088"
+              name:
+                type: string
+                example: "JIO"
+          project:
+            type: object
+            properties:
+              id:
+                type: integer
+                example: 106652450867
+              name:
+                type: string
+                example: "TestP"
+          circle:
+            type: object
+            properties:
+              id:
+                type: integer
+                example: 602883010892
+              name:
+                type: string
+                example: "Chandigarh"
+      records:
+        type: array
+        items:
+          type: object
+          properties:
+            date:
+              type: string
+              example: "2025-12-10"
+            site:
+              type: object
+              properties:
+                work_site_id:
+                  type: integer
+                  example: 939090339032
+                site_uid:
+                  type: integer
+                  example: 652917813976
+                site_id:
+                  type: string
+                  example: "NOKIA-HR-JIO-RF"
+                site_name:
+                  type: string
+                  example: "DoTEX International"
+            wcc_id:
+              type: integer
+              example: 940384956389
+            wcc_sign_completion_dt:
+              type: string
+              example: "2025-12-10"
+            work_done:
+              type: number
+              example: 11050.77
+            wcc_submit_date:
+              type: string
+              example: "2026-01-28"
+            wcc_recieve_date:
+              type: string
+              example: "2026-02-05"
+            wcc_status:
+              type: object
+              properties:
+                code:
+                  type: integer
+                  example: 1
+                label:
+                  type: string
+                  example: "COMPLETED"
+            wcc_no:
+              type: string
+              example: "1294ROC04LR7839"
+            wcc_recieving_amt:
+              type: number
+              example: 11040.77
+            remarks:
+              type: string
+              example: "WCC Accepted & amount recieved"
+            invoice:
+              type: object
+              properties:
+                invoice_no:
+                  type: string
+                  example: "284IROTJ12LELE94KJ"
+        example:
+          - wcc_id: 940384956389
+            wcc_sign_completion_dt: "2025-12-10"
+            work_done: 11050.77
+            wcc_submit_date: "2026-01-28"
+            wcc_recieve_date: "2026-02-05"
+            wcc_status:
+              code: 1
+              label: "COMPLETED"
+            wcc_no: "1294ROC04LR7839"
+            wcc_recieving_amt: 11040.77
+            date: "2025-12-10"
+            site:
+              work_site_id: 939090339032
+              site_uid: 652917813976
+              site_id: "NOKIA-HR-JIO-RF"
+              site_name: "DoTEX International"
+
+            remarks: "WCC Accepted & amount recieved"
+            invoice:
+              invoice_no: "284IROTJ12LELE94KJ"
+  WCCSubmitRequest:
+    type: array
+    items:
+      type: object
+      required:
+        - wcc_id
+        - status
+      properties:
+        wcc_id:
+          type: integer
+          example: 49586395860
+        status:
+          type: integer
+          example: 1
+    example:
+      - wcc_id: 49586395860
+        status: 1
+      - wcc_id: 30586393049
+        status: 1
+
+  WCCSubmitResponse:
+    type: object
+    properties:
+      code:
+        type: integer
+        example: 200
+      message:
+        type: string
+        example: "WCC status submitted successfully"
+      data:
+        type: array
+        items:
+          type: object
+          properties:
+            wcc_id:
+              type: integer
+              example: 49586395860
+            status:
+              type: integer
+              example: 1
+        example:
+          - wcc_id: 49586395860
+            status: 1
+          - wcc_id: 30586393049
+            status: 1
+      success:
+        type: boolean
+        example: true

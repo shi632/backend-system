@@ -1,0 +1,118 @@
+schemas:
+    UpdateRoleRequest:
+        type: object
+        properties:
+            role_name:
+                type: string
+                example: Manager
+            description:
+                type: string
+                example: Role description
+            features:
+                type: array
+                items:
+                    type: object
+                    properties:
+                        feature_id:
+                            type: integer
+                            example: 94728478
+                        access:
+                            type: array
+                            items:
+                                type: object
+                                properties:
+                                    id:
+                                        type: integer
+                                        example: 90458694
+                                    name:
+                                        type: string
+                                        example: Full Access
+                                    have_access:
+                                        type: boolean
+                                        example: true
+        required: [role_name, description, features]
+
+    UpdateRoleResponse:
+        type: object
+        properties:
+            code:
+                type: integer
+                example: 200
+            message:
+                type: string
+                example: Role updated successfully
+            data:
+                type: object
+                properties:
+                    id:
+                        type: integer
+                        example: 93401341
+                    role_name:
+                        type: string
+                        example: R15
+                    description:
+                        type: string
+                        example: aksksw
+                    is_active:
+                        type: integer
+                        example: 1
+                    created_by:
+                        type: integer
+                        nullable: true
+                        example: null
+                    features:
+                        type: array
+                        items:
+                            type: object
+                            properties:
+                                feature_id:
+                                    type: integer
+                                    example: 93784976
+                                feature_name:
+                                    type: string
+                                    example: Reimbursement
+                                access:
+                                    type: array
+                                    example:
+                                        - id: 20458694
+                                          name: Full Access
+                                          have_access: false
+                                        - id: 19549949
+                                          name: Create
+                                          have_access: false
+                                        - id: 99549941
+                                          name: Approve
+                                          have_access: true
+                                        - id: 79549942
+                                          name: View
+                                          have_access: true
+                                        - id: 69549943
+                                          name: Edit
+                                          have_access: true
+                                        - id: 59549944
+                                          name: Delete
+                                          have_access: false
+                                    items:
+                                        type: object
+                                        properties:
+                                            id:
+                                                type: integer
+                                                example: 20458694
+                                            name:
+                                                type: string
+                                                example: Full Access
+                                            have_access:
+                                                type: boolean
+                                                example: false
+                                        required:
+                                            - id
+                                            - name
+                                            - have_access
+                            required:
+                                - feature_id
+                                - feature_name
+                                - access
+            success:
+                type: boolean
+                example: true
+        required: [code, message, data, success]
